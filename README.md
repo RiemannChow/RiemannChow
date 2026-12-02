@@ -35,8 +35,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/activity-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/activity-light.svg" />
-    <img src="./profile/activity-light.svg" alt="GitHub contribution activity graph" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/activity-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/activity-light.svg?v=2" />
+    <img src="./profile/activity-light.svg?v=2" alt="GitHub contribution activity graph" />
   </picture>
 </p>

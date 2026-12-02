@@ -35,8 +35,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=RiemannChow&theme=xcode&bg_color=FF000000&hide_border=true" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=RiemannChow&theme=xcode&bg_color=FF000000&color=000000&hide_border=true" />
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=RiemannChow&theme=xcode&bg_color=FF000000&hide_border=true" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/activity-light.svg" />
+    <img src="./profile/activity-light.svg" alt="GitHub contribution activity graph" />
   </picture>
 </p>

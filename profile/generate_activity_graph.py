@@ -58,7 +58,28 @@ def esc(text):
     return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def build_svg(values, total, theme, name, start, end):
+def smooth_path(xs, ys, top, bottom):
+    """Catmull-Rom spline converted to cubic Beziers, clamped to the plot."""
+    def clamp(v):
+        return max(top, min(bottom, v))
+
+    d = [f"M {xs[0]:.1f},{ys[0]:.1f}"]
+    for i in range(len(xs) - 1):
+        x0 = xs[i - 1] if i > 0 else xs[i]
+        y0 = ys[i - 1] if i > 0 else ys[i]
+        x1, y1 = xs[i], ys[i]
+        x2, y2 = xs[i + 1], ys[i + 1]
+        x3 = xs[i + 2] if i + 2 < len(xs) else x2
+        y3 = ys[i + 2] if i + 2 < len(ys) else y2
+        c1x, c1y = x1 + (x2 - x0) / 6, clamp(y1 + (y2 - y0) / 6)
+        c2x, c2y = x2 - (x3 - x1) / 6, clamp(y2 - (y3 - y1) / 6)
+        d.append(
+            f"C {c1x:.1f},{c1y:.1f} {c2x:.1f},{c2y:.1f} {x2:.1f},{y2:.1f}"
+        )
+    return " ".join(d)
+
+
+def build_svg(values, total, theme, name, start, end, entries):
     t = THEMES[theme]
     n = len(values)
     peak = max(values) if values else 0
@@ -94,18 +115,27 @@ def build_svg(values, total, theme, name, start, end):
             f'font-size="11" fill="{t["muted"]}">{int(round(val))}</text>'
         )
 
-    points = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
-    area = f"M {xs[0]:.1f},{PAD_T + plot_h:.1f} " + " ".join(
-        f"L {x:.1f},{y:.1f}" for x, y in zip(xs, ys)
-    ) + f" L {xs[-1]:.1f},{PAD_T + plot_h:.1f} Z"
+    curve = smooth_path(xs, ys, PAD_T, PAD_T + plot_h)
+    area = (
+        curve
+        + f" L {xs[-1]:.1f},{PAD_T + plot_h:.1f} L {xs[0]:.1f},{PAD_T + plot_h:.1f} Z"
+    )
     parts.append(f'<path d="{area}" fill="{t["area"]}"/>')
     parts.append(
-        f'<polyline points="{points}" fill="none" stroke="{t["line"]}" '
-        f'stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<path d="{curve}" fill="none" stroke="{t["line"]}" '
+        f'stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
     )
+    # per-day markers with exact date/count in the tooltip
+    for i, (x, y) in enumerate(zip(xs, ys)):
+        item = entries[i]
+        parts.append(
+            f'<g><title>{esc(item["date"])}: {values[i]} contributions</title>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" '
+            f'fill="{t["line"]}" opacity="0.85"/></g>'
+        )
     # highlight the most recent point
     parts.append(
-        f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="3.5" '
+        f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="4" '
         f'fill="{t["line"]}" stroke="{t["dot"]}" stroke-width="1.5"/>'
     )
 
@@ -122,7 +152,7 @@ def build_svg(values, total, theme, name, start, end):
     parts.append(
         f'<text x="{WIDTH / 2:.1f}" y="{HEIGHT - 10}" text-anchor="middle" '
         f'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" '
-        f'font-size="11" fill="{t["muted"]}">daily contributions · @{esc(USER)}</text>'
+        f'font-size="11" fill="{t["muted"]}">smoothed daily trend · @{esc(USER)}</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
@@ -139,7 +169,7 @@ def main():
     for theme in ("light", "dark"):
         path = os.path.join(out_dir, f"activity-{theme}.svg")
         with open(path, "w", encoding="utf-8") as fh:
-            fh.write(build_svg(values, total, theme, f"activity-{theme}", start, end))
+            fh.write(build_svg(values, total, theme, f"activity-{theme}", start, end, recent))
         print(f"wrote {path} ({total} contributions, {len(values)} days)")
 
 

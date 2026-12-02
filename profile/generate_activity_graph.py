@@ -167,7 +167,7 @@ def main():
     end = date.fromisoformat(recent[-1]["date"]).strftime("%b %d")
     out_dir = os.path.dirname(os.path.abspath(__file__))
     for theme in ("light", "dark"):
-        path = os.path.join(out_dir, f"activity-{theme}.svg")
+        path = os.path.join(out_dir, f"activity-{theme}-v2.svg")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(build_svg(values, total, theme, f"activity-{theme}", start, end, recent))
         print(f"wrote {path} ({total} contributions, {len(values)} days)")

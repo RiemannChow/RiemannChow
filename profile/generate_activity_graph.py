@@ -71,7 +71,7 @@ def build_svg(values, total, theme, name, start, end):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" '
-        f'aria-label="{esc(USER)} GitHub contributions in the last year">',
+        f'aria-label="{esc(USER)} GitHub contributions in the last {DAYS} days">',
         f'<rect width="{WIDTH}" height="{HEIGHT}" rx="10" fill="{t["bg"]}"/>',
         f'<text x="{PAD_L}" y="22" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" '
         f'font-size="13" font-weight="600" fill="{t["text"]}">Contribution activity</text>',

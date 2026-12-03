@@ -7,8 +7,9 @@ by a scheduled GitHub Action without any third-party graph service.
 
 import json
 import os
+import re
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timezone
 
 API = "https://github-contributions-api.jogruber.de/v4/{user}?y=last"
 USER = "RiemannChow"
@@ -58,6 +59,18 @@ def esc(text):
     return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def data_changed(path, values):
+    """Check whether the daily counts differ from what is already rendered."""
+    if not os.path.exists(path):
+        return True
+    with open(path, encoding="utf-8") as fh:
+        existing = fh.read()
+    found = [int(n) for n in re.findall(
+        r"<title>[^<]+: (\d+) contributions</title>", existing
+    )]
+    return found != values
+
+
 def smooth_path(xs, ys, top, bottom):
     """Catmull-Rom spline converted to cubic Beziers, clamped to the plot."""
     def clamp(v):
@@ -79,7 +92,7 @@ def smooth_path(xs, ys, top, bottom):
     return " ".join(d)
 
 
-def build_svg(values, total, theme, name, start, end, entries):
+def build_svg(values, total, theme, name, start, end, entries, generated_at):
     t = THEMES[theme]
     n = len(values)
     peak = max(values) if values else 0
@@ -154,6 +167,11 @@ def build_svg(values, total, theme, name, start, end, entries):
         f'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" '
         f'font-size="11" fill="{t["muted"]}">smoothed daily trend · @{esc(USER)}</text>'
     )
+    parts.append(
+        f'<text x="{WIDTH - PAD_R}" y="{HEIGHT - 10}" text-anchor="end" '
+        f'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" '
+        f'font-size="10" fill="{t["muted"]}">updated {esc(generated_at)}</text>'
+    )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
@@ -166,11 +184,25 @@ def main():
     start = date.fromisoformat(recent[0]["date"]).strftime("%b %d")
     end = date.fromisoformat(recent[-1]["date"]).strftime("%b %d")
     out_dir = os.path.dirname(os.path.abspath(__file__))
-    for theme in ("light", "dark"):
-        path = os.path.join(out_dir, f"activity-{theme}-v2.svg")
+    light_path = os.path.join(out_dir, "activity-light-v2.svg")
+    dark_path = os.path.join(out_dir, "activity-dark-v2.svg")
+
+    if not (data_changed(light_path, values) or data_changed(dark_path, values)):
+        print(f"no data change ({total} contributions over {len(values)} days); skipping")
+        print("CHANGED=0")
+        return
+
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    for theme, path in (("light", light_path), ("dark", dark_path)):
         with open(path, "w", encoding="utf-8") as fh:
-            fh.write(build_svg(values, total, theme, f"activity-{theme}", start, end, recent))
-        print(f"wrote {path} ({total} contributions, {len(values)} days)")
+            fh.write(
+                build_svg(
+                    values, total, theme, f"activity-{theme}", start, end, recent,
+                    generated_at,
+                )
+            )
+        print(f"wrote {path} ({total} contributions, {len(values)} days, {generated_at})")
+    print("CHANGED=1")
 
 
 if __name__ == "__main__":

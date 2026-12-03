@@ -2,7 +2,8 @@ name: Update activity graph
 
 on:
   schedule:
-    - cron: "15 1 * * *"
+    # Refresh every 5 minutes (minimum cadence allowed by GitHub Actions).
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -10,18 +11,49 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    # Avoid overlapping runs when a schedule fires late.
+    concurrency:
+      group: activity-graph
+      cancel-in-progress: false
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Generate contribution line chart
-        run: python3 profile/generate_activity_graph.py
+        id: gen
+        run: |
+          python3 profile/generate_activity_graph.py | tee /tmp/gen.log
+          if grep -q "CHANGED=1" /tmp/gen.log; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Commit updated SVGs
+      - name: Bust image CDN cache in README
+        if: steps.gen.outputs.changed == 'true'
+        run: |
+          STAMP="$(date -u +%Y%m%d%H%M%S)"
+          python3 - "$STAMP" <<'PY'
+          import re, sys
+          stamp = sys.argv[1]
+          path = "README.md"
+          with open(path, encoding="utf-8") as fh:
+              text = fh.read()
+          text = re.sub(
+              r'(activity-(?:light|dark)-v2\.svg)(?:\?v=\d+)?',
+              rf'\1?v={stamp}',
+              text,
+          )
+          with open(path, "w", encoding="utf-8") as fh:
+              fh.write(text)
+          PY
+
+      - name: Commit updated files
+        if: steps.gen.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/activity-light-v2.svg profile/activity-dark-v2.svg
+          git add profile/activity-light-v2.svg profile/activity-dark-v2.svg README.md
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0

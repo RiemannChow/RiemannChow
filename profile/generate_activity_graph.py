@@ -5,6 +5,8 @@ Uses the public github-contributions-api endpoint so the SVG can be refreshed
 by a scheduled GitHub Action without any third-party graph service.
 """
 
+import glob
+import hashlib
 import json
 import os
 import re
@@ -57,18 +59,6 @@ def recent_daily(contributions, days=DAYS):
 
 def esc(text):
     return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def data_changed(path, values):
-    """Check whether the daily counts differ from what is already rendered."""
-    if not os.path.exists(path):
-        return True
-    with open(path, encoding="utf-8") as fh:
-        existing = fh.read()
-    found = [int(n) for n in re.findall(
-        r"<title>[^<]+: (\d+) contributions</title>", existing
-    )]
-    return found != values
 
 
 def smooth_path(xs, ys, top, bottom):
@@ -184,16 +174,26 @@ def main():
     start = date.fromisoformat(recent[0]["date"]).strftime("%b %d")
     end = date.fromisoformat(recent[-1]["date"]).strftime("%b %d")
     out_dir = os.path.dirname(os.path.abspath(__file__))
-    light_path = os.path.join(out_dir, "activity-light-v2.svg")
-    dark_path = os.path.join(out_dir, "activity-dark-v2.svg")
 
-    if not (data_changed(light_path, values) or data_changed(dark_path, values)):
-        print(f"no data change ({total} contributions over {len(values)} days); skipping")
+    # Content hash drives the filename: when the data changes the path changes,
+    # which forces raw.githubusercontent.com CDN to serve the new file.
+    fingerprint = "|".join(f"{item['date']}:{value}" for item, value in zip(recent, values))
+    digest = hashlib.sha1(fingerprint.encode("utf-8")).hexdigest()[:10]
+
+    readme_path = os.path.join(os.path.dirname(out_dir), "README.md")
+    with open(readme_path, encoding="utf-8") as fh:
+        readme = fh.read()
+
+    current = re.search(r"activity-light-([a-z0-9]+)\.svg", readme)
+    if current and current.group(1) == digest:
+        print(f"no data change (fingerprint {digest}, {total} contributions); skipping")
         print("CHANGED=0")
         return
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    for theme, path in (("light", light_path), ("dark", dark_path)):
+    for theme in ("light", "dark"):
+        filename = f"activity-{theme}-{digest}.svg"
+        path = os.path.join(out_dir, filename)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(
                 build_svg(
@@ -202,6 +202,22 @@ def main():
                 )
             )
         print(f"wrote {path} ({total} contributions, {len(values)} days, {generated_at})")
+
+    # Remove older hashed variants so the repo does not accumulate stale files.
+    for theme in ("light", "dark"):
+        for stale in glob.glob(os.path.join(out_dir, f"activity-{theme}-*.svg")):
+            if os.path.basename(stale) != f"activity-{theme}-{digest}.svg":
+                os.remove(stale)
+
+    # Point README at the new hashed filenames (no query string needed).
+    readme = re.sub(
+        r"activity-(light|dark)-[a-z0-9]+\.svg(?:\?v=\d+)?",
+        rf"activity-\1-{digest}.svg",
+        readme,
+    )
+    with open(readme_path, "w", encoding="utf-8") as fh:
+        fh.write(readme)
+    print(f"README now points at {digest}")
     print("CHANGED=1")
 
 

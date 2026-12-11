@@ -35,8 +35,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RiemannChow/RiemannChow/main/profile/activity-dark-e856e7a491.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RiemannChow/RiemannChow/main/profile/activity-light-e856e7a491.svg" />
-    <img src="https://raw.githubusercontent.com/RiemannChow/RiemannChow/main/profile/activity-light-e856e7a491.svg" alt="GitHub contribution activity graph" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RiemannChow/RiemannChow/main/profile/activity-dark-364abc2012.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RiemannChow/RiemannChow/main/profile/activity-light-364abc2012.svg" />
+    <img src="https://raw.githubusercontent.com/RiemannChow/RiemannChow/main/profile/activity-light-364abc2012.svg" alt="GitHub contribution activity graph" />
   </picture>
 </p>

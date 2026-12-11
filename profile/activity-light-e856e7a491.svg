@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img" aria-label="RiemannChow GitHub contributions in the last 30 days">
+<rect width="880" height="220" rx="10" fill="#ffffff"/>
+<text x="52" y="22" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1f2328">Contribution activity</text>
+<text x="860" y="22" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#656d76">458 contributions in the last 30 days</text>
+<line x1="52" y1="186.0" x2="860" y2="186.0" stroke="#d8dee4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="42" y="190.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#656d76">0</text>
+<line x1="52" y1="110.0" x2="860" y2="110.0" stroke="#d8dee4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="42" y="114.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#656d76">27</text>
+<line x1="52" y1="34.0" x2="860" y2="34.0" stroke="#d8dee4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="42" y="38.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#656d76">54</text>
+<path d="M 52.0,177.6 C 56.6,176.1 70.6,173.3 79.9,169.1 C 89.1,164.9 98.4,156.9 107.7,152.2 C 117.0,147.5 126.3,141.4 135.6,141.0 C 144.9,140.5 154.2,143.3 163.4,149.4 C 172.7,155.5 182.0,171.9 191.3,177.6 C 200.6,183.2 209.9,182.7 219.2,183.2 C 228.5,183.7 237.7,183.2 247.0,180.4 C 256.3,177.6 265.6,169.6 274.9,166.3 C 284.2,163.0 293.5,164.9 302.8,160.7 C 312.0,156.4 321.3,148.0 330.6,141.0 C 339.9,133.9 349.2,122.2 358.5,118.4 C 367.8,114.7 377.1,118.0 386.3,118.4 C 395.6,118.9 404.9,117.5 414.2,121.3 C 423.5,125.0 432.8,143.8 442.1,141.0 C 451.4,138.1 460.6,100.6 469.9,104.4 C 479.2,108.1 488.5,156.9 497.8,163.5 C 507.1,170.0 516.4,147.1 525.7,143.8 C 534.9,140.5 544.2,145.2 553.5,143.8 C 562.8,142.4 572.1,141.4 581.4,135.3 C 590.7,129.2 600.0,102.0 609.2,107.2 C 618.5,112.3 627.8,155.0 637.1,166.3 C 646.4,177.6 655.7,177.6 665.0,174.7 C 674.3,171.9 683.5,170.5 692.8,149.4 C 702.1,128.3 711.4,67.3 720.7,48.1 C 730.0,34.0 739.3,34.0 748.6,34.0 C 757.8,47.1 767.1,110.5 776.4,126.9 C 785.7,143.3 795.0,124.1 804.3,132.5 C 813.6,141.0 822.9,168.6 832.1,177.6 C 841.4,186.0 855.4,184.6 860.0,186.0 L 860.0,186.0 L 52.0,186.0 Z" fill="rgba(45,164,78,0.13)"/>
+<path d="M 52.0,177.6 C 56.6,176.1 70.6,173.3 79.9,169.1 C 89.1,164.9 98.4,156.9 107.7,152.2 C 117.0,147.5 126.3,141.4 135.6,141.0 C 144.9,140.5 154.2,143.3 163.4,149.4 C 172.7,155.5 182.0,171.9 191.3,177.6 C 200.6,183.2 209.9,182.7 219.2,183.2 C 228.5,183.7 237.7,183.2 247.0,180.4 C 256.3,177.6 265.6,169.6 274.9,166.3 C 284.2,163.0 293.5,164.9 302.8,160.7 C 312.0,156.4 321.3,148.0 330.6,141.0 C 339.9,133.9 349.2,122.2 358.5,118.4 C 367.8,114.7 377.1,118.0 386.3,118.4 C 395.6,118.9 404.9,117.5 414.2,121.3 C 423.5,125.0 432.8,143.8 442.1,141.0 C 451.4,138.1 460.6,100.6 469.9,104.4 C 479.2,108.1 488.5,156.9 497.8,163.5 C 507.1,170.0 516.4,147.1 525.7,143.8 C 534.9,140.5 544.2,145.2 553.5,143.8 C 562.8,142.4 572.1,141.4 581.4,135.3 C 590.7,129.2 600.0,102.0 609.2,107.2 C 618.5,112.3 627.8,155.0 637.1,166.3 C 646.4,177.6 655.7,177.6 665.0,174.7 C 674.3,171.9 683.5,170.5 692.8,149.4 C 702.1,128.3 711.4,67.3 720.7,48.1 C 730.0,34.0 739.3,34.0 748.6,34.0 C 757.8,47.1 767.1,110.5 776.4,126.9 C 785.7,143.3 795.0,124.1 804.3,132.5 C 813.6,141.0 822.9,168.6 832.1,177.6 C 841.4,186.0 855.4,184.6 860.0,186.0" fill="none" stroke="#2da44e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g><title>2026-11-12: 3 contributions</title><circle cx="52.0" cy="177.6" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-13: 6 contributions</title><circle cx="79.9" cy="169.1" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-14: 12 contributions</title><circle cx="107.7" cy="152.2" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-15: 16 contributions</title><circle cx="135.6" cy="141.0" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-16: 13 contributions</title><circle cx="163.4" cy="149.4" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-17: 3 contributions</title><circle cx="191.3" cy="177.6" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-18: 1 contributions</title><circle cx="219.2" cy="183.2" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-19: 2 contributions</title><circle cx="247.0" cy="180.4" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-20: 7 contributions</title><circle cx="274.9" cy="166.3" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-21: 9 contributions</title><circle cx="302.8" cy="160.7" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-22: 16 contributions</title><circle cx="330.6" cy="141.0" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-23: 24 contributions</title><circle cx="358.5" cy="118.4" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-24: 24 contributions</title><circle cx="386.3" cy="118.4" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-25: 23 contributions</title><circle cx="414.2" cy="121.3" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-26: 16 contributions</title><circle cx="442.1" cy="141.0" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-27: 29 contributions</title><circle cx="469.9" cy="104.4" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-28: 8 contributions</title><circle cx="497.8" cy="163.5" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-29: 15 contributions</title><circle cx="525.7" cy="143.8" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-11-30: 15 contributions</title><circle cx="553.5" cy="143.8" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-01: 18 contributions</title><circle cx="581.4" cy="135.3" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-02: 28 contributions</title><circle cx="609.2" cy="107.2" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-03: 7 contributions</title><circle cx="637.1" cy="166.3" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-04: 4 contributions</title><circle cx="665.0" cy="174.7" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-05: 13 contributions</title><circle cx="692.8" cy="149.4" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-06: 49 contributions</title><circle cx="720.7" cy="48.1" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-07: 54 contributions</title><circle cx="748.6" cy="34.0" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-08: 21 contributions</title><circle cx="776.4" cy="126.9" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-09: 19 contributions</title><circle cx="804.3" cy="132.5" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-10: 3 contributions</title><circle cx="832.1" cy="177.6" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<g><title>2026-12-11: 0 contributions</title><circle cx="860.0" cy="186.0" r="2.6" fill="#2da44e" opacity="0.85"/></g>
+<circle cx="860.0" cy="186.0" r="4" fill="#2da44e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="52" y="210" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#656d76">Nov 12</text>
+<text x="860" y="210" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#656d76">Dec 11</text>
+<text x="440.0" y="210" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#656d76">smoothed daily trend · @RiemannChow</text>
+<text x="860" y="210" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#656d76">updated 2026-12-11 00:34 UTC</text>
+</svg>
